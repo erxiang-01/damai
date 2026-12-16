@@ -1,0 +1,23 @@
+[Unit]
+Description=Daimai API
+After=network.target mysql.service redis-server.service
+
+[Service]
+Type=simple
+User=daimai
+Group=daimai
+WorkingDirectory=/opt/daimai/current
+EnvironmentFile=/etc/daimai/app.env
+ExecStart=/usr/bin/java -Djava.awt.headless=true -Xms128m -Xmx640m -jar /opt/daimai/current/api.jar
+Restart=on-failure
+RestartSec=8
+TimeoutStopSec=40
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/daimai/media
+
+[Install]
+WantedBy=multi-user.target

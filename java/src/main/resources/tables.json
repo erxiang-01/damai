@@ -1,0 +1,198 @@
+{
+  "product": {
+    "table": "product",
+    "fields": [
+      "sku",
+      "name",
+      "asin",
+      "fnsku",
+      "category",
+      "unit",
+      "supplier",
+      "spec",
+      "units",
+      "boxWeight",
+      "carton",
+      "photo",
+      "mime",
+      "labelToken",
+      "labelName",
+      "pendingSku"
+    ]
+  },
+  "stock": {
+    "table": "purchase_line",
+    "fields": [
+      "batch",
+      "sku",
+      "name",
+      "asin",
+      "date",
+      "qty",
+      "unit",
+      "paid",
+      "freight",
+      "batchFreight",
+      "perBox",
+      "fba",
+      "track",
+      "warehouse",
+      "boxes",
+      "weight",
+      "mode",
+      "rate",
+      "sourceLine",
+      "bundle"
+    ]
+  },
+  "route": {
+    "table": "shipment_route",
+    "fields": [
+      "batch",
+      "fba",
+      "warehouse",
+      "address",
+      "track",
+      "filename",
+      "boxes",
+      "weight",
+      "rate",
+      "method",
+      "amount",
+      "packing"
+    ]
+  },
+  "bill": {
+    "table": "freight_bill",
+    "fields": [
+      "batch",
+      "way",
+      "fba",
+      "date",
+      "arrival",
+      "name",
+      "warehouse",
+      "channel",
+      "boxes",
+      "weight",
+      "volume",
+      "rate",
+      "amount",
+      "fee",
+      "currency",
+      "exchange",
+      "base",
+      "provider",
+      "settlement"
+    ]
+  },
+  "shipment": {
+    "table": "dispatch_line",
+    "fields": [
+      "batch",
+      "fba",
+      "track",
+      "sku",
+      "name",
+      "date",
+      "warehouse",
+      "channel",
+      "boxes",
+      "qty",
+      "weight",
+      "volume",
+      "carton"
+    ]
+  },
+  "expense": {
+    "table": "batch_expense",
+    "fields": [
+      "batch",
+      "date",
+      "sku",
+      "name",
+      "amount"
+    ]
+  },
+  "payment": {
+    "table": "batch_payment",
+    "fields": [
+      "batch",
+      "date",
+      "category",
+      "name",
+      "amount",
+      "track"
+    ]
+  },
+  "invoice": {
+    "table": "invoice",
+    "fields": [
+      "link",
+      "code",
+      "name",
+      "date",
+      "amount",
+      "alloc",
+      "filename",
+      "hash",
+      "applyFreight"
+    ]
+  },
+  "tracking": {
+    "table": "tracking",
+    "fields": [
+      "batch",
+      "fba",
+      "track"
+    ]
+  },
+  "payout": {
+    "table": "payout",
+    "fields": [
+      "date",
+      "name",
+      "amount"
+    ]
+  },
+  "card": {
+    "table": "card_charge",
+    "fields": [
+      "date",
+      "name",
+      "amount",
+      "count"
+    ]
+  },
+  "charge": {
+    "table": "product_expense",
+    "fields": [
+      "date",
+      "productId",
+      "category",
+      "amount",
+      "count",
+      "sku",
+      "name",
+      "asin",
+      "fnsku"
+    ]
+  },
+  "pack": {
+    "table": "packing_history",
+    "fields": [
+      "name",
+      "size",
+      "carton",
+      "units",
+      "weight"
+    ]
+  },
+  "control": {
+    "table": "ledger_control",
+    "fields": [
+      "spent",
+      "income"
+    ]
+  }
+}

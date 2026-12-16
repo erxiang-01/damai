@@ -1,0 +1,40 @@
+spring:
+  profiles:
+    default: dev
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 58MB
+  jackson:
+    deserialization:
+      use-big-decimal-for-floats: true
+  config:
+    import: classpath:upload.properties
+  data:
+    redis:
+      host: 127.0.0.1
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD}
+      timeout: 3s
+  datasource:
+    url: jdbc:mysql://127.0.0.1:${DB_PORT:3306}/${DB_NAME}?characterEncoding=UTF-8&connectionTimeZone=UTC&sslMode=PREFERRED
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 6
+      minimum-idle: 1
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: cn.damai.model
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+server:
+  address: 127.0.0.1
+  port: ${API_PORT:18765}
+app:
+  python: ${PARSER_PYTHON:python}
+  parser-dir: ${PARSER_DIR}
+  origin: ${APP_ORIGIN}

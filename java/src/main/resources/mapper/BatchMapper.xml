@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.damai.dao.BatchMapper">
+  <select id="allocations" resultType="cn.damai.model.dto.Allocation">
+    SELECT route_id AS routeId, line_id AS lineId, units FROM route_allocation WHERE shop_id = #{shop}
+  </select>
+  <delete id="removeRoute">
+    DELETE FROM route_allocation WHERE shop_id = #{shop} AND route_id = #{route}
+  </delete>
+  <update id="reserveRoute">
+    UPDATE shipment_route SET archived = 1 WHERE shop_id = #{shop} AND id = #{route}
+  </update>
+  <insert id="ensureBatch">
+    INSERT INTO purchase_batch(shop_id, batch_name) VALUES(#{shop}, #{batch})
+    ON DUPLICATE KEY UPDATE batch_name = batch_name
+  </insert>
+  <insert id="allocate">
+    INSERT INTO route_allocation(shop_id, batch, route_id, line_id, units)
+    VALUES(#{shop}, #{batch}, #{item.routeId}, #{item.lineId}, #{item.units})
+  </insert>
+  <delete id="clearBatch">
+    DELETE FROM route_allocation WHERE shop_id = #{shop} AND batch = #{batch}
+  </delete>
+  <update id="rename">
+    UPDATE purchase_batch SET batch_name = #{name} WHERE shop_id = #{shop} AND batch_name = #{batch}
+  </update>
+</mapper>

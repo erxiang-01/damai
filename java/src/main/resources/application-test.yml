@@ -1,0 +1,6 @@
+# 本机独立验收。数据库和缓存口令只从进程环境读取。
+server:
+  servlet:
+    session:
+      cookie:
+        secure: false

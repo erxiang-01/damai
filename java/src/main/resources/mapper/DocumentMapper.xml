@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.damai.dao.DocumentMapper">
+  <!-- 通过店铺和记录的复合主键定位，避免页面缩略图触发整店账本查询。 -->
+  <select id="findInvoice" resultType="cn.damai.model.dto.FileInfo">
+    SELECT `hash` AS digest, filename, 'application/octet-stream' AS mime
+    FROM invoice WHERE shop_id = #{shop} AND id = #{id}
+  </select>
+  <select id="findLabel" resultType="cn.damai.model.dto.FileInfo">
+    SELECT labelToken AS digest, labelName AS filename, 'application/octet-stream' AS mime
+    FROM product WHERE shop_id = #{shop} AND id = #{id}
+  </select>
+  <select id="findPicture" resultType="cn.damai.model.dto.FileInfo">
+    SELECT photo AS digest, '' AS filename, mime
+    FROM product WHERE shop_id = #{shop} AND id = #{id}
+  </select>
+</mapper>

@@ -1,0 +1,9 @@
+{
+  "stores": [
+    "sample-shop"
+  ],
+  "products": 12,
+  "cost": 100,
+  "batches": 1,
+  "sku": "TEST-001"
+}

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.damai.dao.AccountMapper">
+  <select id="listShops" resultType="string">
+    SELECT shop_id FROM account_shop WHERE account_id = #{uid} ORDER BY shop_id
+  </select>
+  <select id="listModules" resultType="string">
+    SELECT module_code FROM account_module WHERE account_id = #{uid} ORDER BY module_code
+  </select>
+  <select id="activeVersion" resultType="long">
+    SELECT auth_version FROM account WHERE id = #{uid} AND active = 1
+  </select>
+  <select id="countOtherLogin" resultType="int">
+    SELECT COUNT(*) FROM account WHERE LOWER(login_name) = LOWER(#{name}) AND id != #{uid}
+  </select>
+  <delete id="deleteShops">
+    DELETE FROM account_shop WHERE account_id = #{uid}
+  </delete>
+  <delete id="deleteModules">
+    DELETE FROM account_module WHERE account_id = #{uid}
+  </delete>
+  <insert id="grantShop">
+    INSERT INTO account_shop(account_id, shop_id) VALUES(#{uid}, #{shop})
+  </insert>
+  <insert id="grantModule">
+    INSERT INTO account_module(account_id, module_code) VALUES(#{uid}, #{page})
+  </insert>
+  <update id="changePassword">
+    UPDATE account SET salt = #{salt}, verifier = #{verifier}, auth_version = auth_version + 1 WHERE id = #{uid}
+  </update>
+  <update id="updateLogin">
+    UPDATE account SET login_name = #{name}, active = #{active}, auth_version = auth_version + 1 WHERE id = #{uid}
+  </update>
+  <update id="revokeSessions">
+    UPDATE account SET auth_version = auth_version + 1 WHERE id = #{uid}
+  </update>
+</mapper>
